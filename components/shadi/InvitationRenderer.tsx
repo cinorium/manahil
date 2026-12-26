@@ -9,6 +9,7 @@ import {
   zonedDateTimeToUtcMs,
 } from "@/lib/shadi/datetime";
 import { buildCinoriumInvitationCtaUrl } from "@/lib/shadi/whatsapp";
+import CardLook from "./CardLook";
 import EventCountdown from "./EventCountdown";
 import GuestLocalTime from "./GuestLocalTime";
 import WhatsAppRsvpModal from "./WhatsAppRsvpModal";
@@ -241,8 +242,11 @@ export default function InvitationRenderer({
   const cardInner = (
     <article
       dir={isRtl ? "rtl" : "ltr"}
-      className={`relative mx-auto flex w-full max-w-[480px] flex-col overflow-hidden ${resolvedHeightClass}`}
+      className={`lx lx-${invitation.packageTier} relative mx-auto flex w-full max-w-[480px] flex-col overflow-hidden ${resolvedHeightClass}`}
       style={{
+        ["--g" as string]: theme.primary,
+        ["--bg" as string]: theme.background,
+        ["--t" as string]: theme.text,
         fontFamily: sansFamily,
         background: theme.heroGradient,
         backgroundColor: theme.background,
@@ -254,6 +258,7 @@ export default function InvitationRenderer({
         boxShadow: theme.shadowGlow,
       }}
     >
+      <CardLook tier={invitation.packageTier} names={invitation.coupleNames} cover={!compact} />
       {/* Fixed 4-corner theme ornaments (never scroll with inner content) */}
       <CornerOrnament ornament={theme.ornament} color={theme.primary} position="top-left" />
       <CornerOrnament ornament={theme.ornament} color={theme.primary} position="top-right" />
