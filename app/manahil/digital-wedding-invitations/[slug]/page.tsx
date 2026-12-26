@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getPublicInvitationBySlug } from "@/lib/shadi/public-queries";
 import InvitationRenderer from "@/components/shadi/InvitationRenderer";
+import InvitationExperience from "@/components/shadi/InvitationExperience";
+import { resolveShadiTheme } from "@/lib/shadi/themes";
 
 export const dynamic = "force-dynamic";
 
@@ -87,5 +89,16 @@ export default async function DigitalInvitationPage({ params }: PageProps) {
     notFound();
   }
 
-  return <InvitationRenderer invitation={invitation} events={events} />;
+  const theme = resolveShadiTheme(invitation.themeKey, invitation.themeConfig);
+  return (
+    <InvitationExperience
+      tier={invitation.packageTier}
+      names={invitation.coupleNames}
+      gold={theme.primary}
+      background={theme.background}
+      text={theme.text}
+    >
+      <InvitationRenderer invitation={invitation} events={events} />
+    </InvitationExperience>
+  );
 }
